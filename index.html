@@ -28,6 +28,10 @@
   .proj:hover { text-decoration:none; }
   .proj:hover .ptitle { text-decoration:underline; }
   .proj img { width:200px; height:150px; object-fit:cover; display:block; }
+  .proj.small { grid-template-columns:140px 1fr; gap:20px; padding:12px 0; }
+  .proj.small img { width:140px; height:105px; }
+  .proj.small .ptitle { font-size:17px; }
+  .proj.small p { margin:2px 0 0; }
   .ptitle { color:var(--link); font-weight:700; font-size:18px; }
   .pmeta { font-style:italic; }
   .proj p { margin:6px 0 4px; }
@@ -51,7 +55,9 @@
     .intro { flex-direction:column-reverse; align-items:flex-start; gap:20px; }
     .intro .photo { width:140px; height:140px; }
     .proj { grid-template-columns:1fr; gap:12px; }
+    .proj.small { grid-template-columns:100px 1fr; gap:14px; }
     .proj img { width:100%; height:auto; aspect-ratio:4/3; }
+    .proj.small img { width:100px; height:75px; }
     .job-head { flex-direction:column; gap:0; }
   }
 </style>
@@ -108,23 +114,32 @@
     </div>
   </a>
 
-  <a class="proj" href="projects/bolt-sorter.html">
+  <h2 id="other-projects">Other projects</h2>
+
+  <a class="proj small" href="projects/knitting-counter.html">
+    <img src="images/knitting-counter/thumb.jpg" alt="Lavender handheld knitting counter with a touchscreen and four keys">
+    <div>
+      <span class="ptitle">Knitting Counter</span><br>
+      <span class="pmeta">Personal project</span> · <span class="muted">Dec 2026</span>
+      <p>Row counter I made as a gift for someone who knits, with a touchscreen and four 3D printed keys.</p>
+    </div>
+  </a>
+
+  <a class="proj small" href="projects/bolt-sorter.html">
     <img src="images/bolt-sorter/bolt_sorter.png" alt="Printed bolt sorter with size-graded channel and hand-crank feed">
     <div>
       <span class="ptitle">Bolt Sorter</span><br>
       <span class="pmeta">E29, UC Berkeley</span> · <span class="muted">Spring 2026</span>
-      <p>Designed the feed mechanism for a gravity-fed sorter that separates bolts by head size (M2.0 through M3.0+) using a widening gap channel. Built the sorting geometry as parametric CAD in OnShape and produced GD&amp;T drawings for the assembly.</p>
-      <span class="tools">OnShape, GD&amp;T, mechanism design</span>
+      <p>Designed the hand-crank feed mechanism and made the GD&amp;T drawings for a gravity-fed sorter that separates bolts by head size.</p>
     </div>
   </a>
 
-  <a class="proj" href="projects/toilet-sensor.html">
+  <a class="proj small" href="projects/toilet-sensor.html">
     <img src="images/toilet-sensor/Tprep_front.png" alt="PRISM toilet sensor prototype with laser-cut, engraved cover">
     <div>
-      <span class="ptitle">PRISM: Plug-&amp;-Forget Smart Health Toilet Sensor</span><br>
+      <span class="ptitle">PRISM Toilet Sensor</span><br>
       <span class="pmeta">PREP/T-PREP Design Expo</span> · <span class="muted">Summer 2025</span> · <span class="award">Best Prototype and People's Choice</span>
-      <p>Designed and manufactured the housing for a clip-on toilet sensor incorporating color and pH sensors for daily renal and metabolic health monitoring. Built the housing in OnShape and produced it through 3D printing and laser cutting, then assembled and presented the prototype at the PREP/TPREP Design Expo.</p>
-      <span class="tools">OnShape, 3D printing, laser cutting</span>
+      <p>Designed and made the housing for a clip-on toilet sensor that tracks hydration and pH, using 3D printing and laser cutting.</p>
     </div>
   </a>
 

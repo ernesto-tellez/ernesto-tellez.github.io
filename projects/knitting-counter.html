@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knitting Counter — Ernesto Tellez Perez</title>
+<meta name="description" content="A handheld row counter for knitting, with a touchscreen and four 3D printed keys.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --text:#1b1b1b; --muted:#6b6b6b; --link:#5a3d8a; --rule:#e4e4e4; }
+  body { margin:0; background:#fff; color:var(--text); font:17px/1.6 Lato, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:40px 20px 64px; }
+  a { color:var(--link); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .crumb { font-size:15px; color:var(--muted); margin:0 0 28px; }
+  h1 { font-size:34px; font-weight:400; line-height:1.25; margin:0 0 8px; }
+  h2 { font-size:23px; font-weight:400; margin:48px 0 10px; }
+  h3 { font-size:18px; font-weight:700; margin:30px 0 8px; }
+  p { margin:0 0 14px; }
+  ul { margin:0 0 14px; padding-left:22px; }
+  li { margin:0 0 6px; }
+  code { font-size:15px; background:#f3f3f3; padding:1px 4px; }
+  .meta { color:var(--muted); margin:0 0 22px; }
+
+  figure { margin:18px 0 24px; }
+  figure img, figure video { display:block; max-width:100%; height:auto; }
+  figure video { width:100%; }
+  figcaption { font-size:14px; color:var(--muted); line-height:1.45; margin-top:6px; }
+  .row { display:flex; gap:14px; align-items:flex-start; margin:18px 0 24px; }
+  .row figure { flex:1 1 0; min-width:0; margin:0; }
+  .row figure img, .row figure video { width:100%; }
+  img.zoom { cursor:zoom-in; }
+
+  footer { margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:15px; color:var(--muted); }
+  footer p { margin:0 0 6px; }
+
+  @media (max-width:640px) {
+    .wrap { padding-top:28px; }
+    .row { flex-direction:column; }
+    .row figure { flex:none !important; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="crumb"><a href="../index.html">Ernesto Tellez Perez</a> / <a href="../index.html#other-projects">Projects</a></p>
+
+  <h1>Knitting Counter</h1>
+  <p class="meta">Personal project · Dec 2026<br>
+  Tools: CAD, 3D printing, soldering, ESP32, MicroPython</p>
+
+  <p>I made this as a gift for someone who knits. When you knit you have to keep count of your rows, and it's easy to lose track if you stop and come back later. So I made a small counter with a touchscreen and four keys that remembers where you left off on each project.</p>
+
+  <figure>
+    <video src="../images/knitting-counter/app-demo.mp4" autoplay loop muted playsinline controls></video>
+    <figcaption>The app running on a render of the counter.</figcaption>
+  </figure>
+
+  <h2>How it works</h2>
+  <p>The cat adds a row, the dog takes one off, the flower opens the options, and the heart goes back. You can get through all the menus with just the keys, but the touchscreen works too.</p>
+  <p>A lot of patterns repeat every few rows, so you can set a repeat and it shows where you are in it. Each project has its own count and a history of how many rows you did each time. Everything saves automatically.</p>
+  <div class="row">
+    <figure>
+      <img src="../images/knitting-counter/app-name.png" alt="On-screen keyboard for naming a project">
+      <figcaption>Naming a project.</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/knitting-counter/app-options.png" alt="Options for a project">
+      <figcaption>Project options.</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/knitting-counter/app-history.png" alt="History page showing rows per session">
+      <figcaption>Rows done each session.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Case</h2>
+  <p>The main thing I wanted for the case was to make it thinner. My first version was about 22 mm thick because the battery was stacked on top of the tallest parts on the board. I moved it behind the area with only short components and got it down to 16 mm.</p>
+  <figure>
+    <img src="../images/knitting-counter/exploded.jpg" alt="Exploded render of the counter showing keycaps, switches, front case, display board, battery and back cover">
+    <figcaption>Exploded view: keycaps, switches, case, display board, battery shield, battery, and back cover.</figcaption>
+  </figure>
+  <p>The keys are low profile switches with two-color printed caps, and they sit in pockets in the case so they don't stick up much.</p>
+  <div class="row">
+    <figure>
+      <img src="../images/knitting-counter/inside.jpg" alt="Render of the inside of the counter with the back cover off">
+      <figcaption>Inside with the back cover and battery off.</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/knitting-counter/side.jpg" alt="Render of the side of the counter showing the USB-C port and power switch">
+      <figcaption>Charging port and power switch on the side.</figcaption>
+    </figure>
+  </div>
+
+  <footer>
+    <p>Excited to talk more about this project. <a href="mailto:ernesto.tellez@berkeley.edu">ernesto.tellez@berkeley.edu</a></p>
+    <p><a href="../index.html">&larr; Back to all projects</a></p>
+  </footer>
+
+</div>
+<script>
+  // Images side by side in a row share one height with no cropping:
+  // each figure's width is set in proportion to its image's shape.
+  document.querySelectorAll('.row img, .row video').forEach(function (m) {
+    function size() {
+      var w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight;
+      if (w && h) m.closest('figure').style.flex = (w / h) + ' 1 0';
+    }
+    if (m.tagName === 'IMG') { m.complete ? size() : m.addEventListener('load', size); }
+    else { m.readyState >= 1 ? size() : m.addEventListener('loadedmetadata', size); }
+  });
+  // Click any image to open it full size.
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.classList.add('zoom');
+    img.addEventListener('click', function () { window.open(img.src, '_blank'); });
+  });
+</script>
+</body>
+</html>
