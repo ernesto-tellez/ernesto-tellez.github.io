@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Force Feedback Robotic Hand — Ernesto Tellez Perez</title>
+<meta name="description" content="A 3D printed robotic hand controlled by a wireless glove, with vibration feedback when the fingertips touch something. Built for ME 100 at UC Berkeley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --text:#1b1b1b; --muted:#6b6b6b; --link:#5a3d8a; --rule:#e4e4e4; }
+  body { margin:0; background:#fff; color:var(--text); font:17px/1.6 Lato, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:40px 20px 64px; }
+  a { color:var(--link); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .crumb { font-size:15px; color:var(--muted); margin:0 0 28px; }
+  h1 { font-size:34px; font-weight:400; line-height:1.25; margin:0 0 8px; }
+  h2 { font-size:23px; font-weight:400; margin:48px 0 10px; }
+  h3 { font-size:18px; font-weight:700; margin:30px 0 8px; }
+  p { margin:0 0 14px; }
+  ul { margin:0 0 14px; padding-left:22px; }
+  li { margin:0 0 6px; }
+  code { font-size:15px; background:#f3f3f3; padding:1px 4px; }
+  .meta { color:var(--muted); margin:0 0 22px; }
+
+  figure { margin:18px 0 24px; }
+  figure img, figure video { display:block; max-width:100%; height:auto; }
+  figure video { width:100%; }
+  figcaption { font-size:14px; color:var(--muted); line-height:1.45; margin-top:6px; }
+  .row { display:flex; gap:14px; align-items:flex-start; margin:18px 0 24px; }
+  .row figure { flex:1 1 0; min-width:0; margin:0; }
+  .row figure img, .row figure video { width:100%; }
+  img.zoom { cursor:zoom-in; }
+
+  footer { margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:15px; color:var(--muted); }
+  footer p { margin:0 0 6px; }
+
+  @media (max-width:640px) {
+    .wrap { padding-top:28px; }
+    .row { flex-direction:column; }
+    .row figure { flex:none !important; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="crumb"><a href="../index.html">Ernesto Tellez Perez</a> / <a href="../index.html#projects">Projects</a></p>
+
+  <h1>Force Feedback Robotic Hand</h1>
+  <p class="meta">ME 100, UC Berkeley · Team of three; I led the project, designed the hand, and wrote the code · Sep – Dec 2026<br>
+  Tools: OnShape, 3D printing, MicroPython, ESP32, soldering · <a href="https://www.youtube.com/watch?v=BtB3V1I57j4" target="_blank" rel="noopener">Project video</a></p>
+
+  <p>This is a 3D printed robotic hand that copies whoever is wearing the glove. When you bend a finger, the matching robot finger closes. When the robot's fingertip touches something, that same finger on the glove vibrates, so you can feel what the hand is touching. It's meant for handling things you wouldn't want to touch yourself, like dangerous chemicals. Low-cost hands like this already exist, but most of them don't give you any force feedback. The whole setup cost less than $200.</p>
+
+  <figure>
+    <video src="../images/robotic-hand/hand-glove-poses.mp4" autoplay loop muted playsinline controls></video>
+    <figcaption>The hand copying poses from the glove, at real speed.</figcaption>
+  </figure>
+
+  <h2>What I built</h2>
+  <p>I led the project and made most of the design decisions. I designed the hand, wrote the code for both the hand and the glove, and did the testing. The three of us worked on the glove and put everything together as a team.</p>
+  <p>The glove and the hand each have their own ESP32, and they talk to each other wirelessly over ESP-NOW. The glove reads how far each finger is bent and sends an open or close command for each one. The hand moves its servos and sends back the force on each fingertip, and the glove uses that to decide which fingers to vibrate.</p>
+
+  <h2>Hand design</h2>
+  <p>Each finger has three segments that pivot on pins. One servo per finger pulls a fishing line tendon that runs up through the palm, through every segment, and ties off at the fingertip. The tendon can only pull, so rubber bands across the back of each joint spring the finger back open. All of the parts are printed in PLA, and the palm slots into the top of the base, which holds the five servos.</p>
+  <figure>
+    <img src="../images/robotic-hand/hand-main.jpg" alt="Render of the robotic hand and servo base with the tendons in orange">
+    <figcaption>Render of the full hand from my CAD. The tendons are shown in orange.</figcaption>
+  </figure>
+  <div class="row">
+    <figure>
+      <img src="../images/robotic-hand/hand-back.jpg" alt="Render of the back of the hand showing the rubber bands">
+      <figcaption>Back of the hand, with one rubber band across each joint.</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/robotic-hand/hand-servos.jpg" alt="Render of the servo pulleys and tensioning screws">
+      <figcaption>Servo pulleys. The screw on the side of each one clamps the tendon.</figcaption>
+    </figure>
+  </div>
+  <p>Keeping tension in the line was a problem, since it loosens over time. We went with a pulley that has a screw to clamp the line, so it's easy to tighten again.</p>
+  <div class="row">
+    <figure>
+      <img src="../images/robotic-hand/hand-open.jpg" alt="Render of the hand open">
+      <figcaption>Open.</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/robotic-hand/hand-fist.jpg" alt="Render of the hand in a fist">
+      <figcaption>Fist.</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/robotic-hand/hand-point.jpg" alt="Render of the hand pointing">
+      <figcaption>Pointing.</figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <figure>
+      <img src="../images/robotic-hand/servo-pulleys.jpg" alt="Printed servo pulleys inside the base">
+      <figcaption>The printed pulleys inside the base.</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/robotic-hand/finished-hand.jpg" alt="The finished robotic hand outside on campus">
+      <figcaption>The finished hand.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Glove</h2>
+  <p>The glove has a hall effect sensor on each fingertip and a large magnet on the palm. As a finger bends, its sensor gets closer to the magnet and the reading changes. Most similar projects use flex sensors, but those were too expensive for us. Each finger also has a small coin vibration motor for the force feedback.</p>
+  <p>When the glove turns on, the screen asks you to open your hand and then make a fist, and it saves both readings for every finger. If a finger's reading barely changed, it tells you which one and has you do it again.</p>
+  <div class="row">
+    <figure>
+      <img src="../images/robotic-hand/glove-side.jpg" alt="The glove with its sensors, vibration motors and wiring">
+      <figcaption>The glove, with the sensors and vibration motors taped to each finger.</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/robotic-hand/glove-front.jpg" alt="Front view of the glove">
+      <figcaption>The box on the forearm holds the electronics.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Code</h2>
+  <p>I wrote the code for both boards in MicroPython. These are the parts that made the biggest difference:</p>
+  <ul>
+    <li><b>Averaging:</b> each hall effect sensor is read 30 times and averaged, so noise doesn't make the fingers jitter.</li>
+    <li><b>Two thresholds:</b> a finger closes once it's 40% bent but doesn't open again until it's under 30%, so it doesn't flicker back and forth in the middle.</li>
+    <li><b>Force limit:</b> a finger stops closing when its fingertip feels too much force, which keeps the servo from stalling. It has to read high three times in a row, so one bad reading doesn't stop it.</li>
+    <li><b>Pulsed vibration:</b> the motors pulse instead of buzzing nonstop. People who tried the glove said constant vibration made their hand go numb and they couldn't tell which finger it was.</li>
+    <li><b>Lost connection:</b> if the boards disconnect, the vibration motors shut off and the hand holds its position.</li>
+  </ul>
+
+  <h2>Testing</h2>
+  <p>I tested the hand by copying different poses with the glove, moving the fingers one at a time, and gripping objects.</p>
+  <figure>
+    <video src="../images/robotic-hand/hand-grasping.mp4" autoplay loop muted playsinline controls></video>
+    <figcaption>Gripping a stuffed tiger using the glove.</figcaption>
+  </figure>
+  <figure>
+    <video src="../images/robotic-hand/hand-finger-wave.mp4" autoplay loop muted playsinline controls></video>
+    <figcaption>Moving the fingers one after another.</figcaption>
+  </figure>
+  <p>We also tested the range from the 5th floor of our building to across the street. At that distance there was more lag and it started to disconnect.</p>
+
+  <h2>Problems and what I'd change</h2>
+  <ul>
+    <li><b>Broken solder joints:</b> the joints on the glove kept breaking as the fingers bent over and over. We added screw terminals, made the wires longer, and used electrical tape to take the strain off the joints.</li>
+    <li><b>Sensor range:</b> the hall effect sensors only pick up the magnet within about 1 to 2 inches, so we had to test a lot of positions to find one that worked for every finger.</li>
+    <li><b>Servo power:</b> the servos couldn't turn and hold under load at first, so we switched to a supply with a higher current and voltage rating.</li>
+  </ul>
+  <p>Right now each finger is either open or closed. With more time, I'd try different sensors that can also read the positions in between, use a flex PCB on the glove instead of loose wires, and look into a powered way to keep the tendons tight.</p>
+
+  <footer>
+    <p>Excited to talk more about this project. <a href="mailto:ernesto.tellez@berkeley.edu">ernesto.tellez@berkeley.edu</a></p>
+    <p><a href="../index.html">&larr; Back to all projects</a></p>
+  </footer>
+
+</div>
+<script>
+  // Images side by side in a row share one height with no cropping:
+  // each figure's width is set in proportion to its image's shape.
+  document.querySelectorAll('.row img, .row video').forEach(function (m) {
+    function size() {
+      var w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight;
+      if (w && h) m.closest('figure').style.flex = (w / h) + ' 1 0';
+    }
+    if (m.tagName === 'IMG') { m.complete ? size() : m.addEventListener('load', size); }
+    else { m.readyState >= 1 ? size() : m.addEventListener('loadedmetadata', size); }
+  });
+  // Click any image to open it full size.
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.classList.add('zoom');
+    img.addEventListener('click', function () { window.open(img.src, '_blank'); });
+  });
+</script>
+</body>
+</html>
